@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+     123456789
+    <!-- 應用程式生成的位置 -->
+     <div id="app">  <!-- 如果超過這個範圍之外就無法生效 -->
+        {{ num }}
+
+        <button type="button" v-on:click="clickMe" > 點我 </button>   <!--  再額外加入按鈕去觸發他 -->
+                            <!--  V-on : (要做的事情) = " (自己命名) " -->
+     </div>
+    
+     <script>
+        console.log(Vue);
+        const { createApp , ref} = Vue;  // { 用結構 } 取出特定方法。 用途: 建立應用程式。要什麼方法就取什麼英文
+        const app = createApp({     // 建立"根元件"  = 寫程式碼在裡面，重要關鍵
+             // Composition API
+             setup(){               // 建立撰寫的固定setup格式，專門定義(值)的方法
+               const num = ref (500);  
+                setInterval(()=>{   // 每0.5秒來產生一次動作
+                    // num++           // 針對num ++ 這個值來產生連動 (這是刻意犯錯)
+                    num.value++     // 加上.value 才能正常開始連動
+                },500)
+
+                function clickMe() {  // 透過函式來定義 他，操作只能用num.value++
+                    num.value++
+                }
+
+               return {         // return 後 觸發div的num + setup 的 ref( 數字 ) 能成功渲染到畫面上
+                 num,
+                 clickMe       // 定義好  num.value++ 過後需要做回傳
+               }
+             }
+      
+        })
+        app.mount('#app');  // 建立對應的生成位置
+     </script>
+</body>
+</html>
