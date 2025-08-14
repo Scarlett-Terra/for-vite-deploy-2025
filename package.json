@@ -1,0 +1,13 @@
+{
+  "name": "pro4",
+  "version": "1.0.1",
+  "description": "MPM Webpack demo",
+  "license": "ISC",
+  "author": "Scarlett.Terra",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": []
+}
